@@ -5284,25 +5284,128 @@ Celle-ci sera interceptée par un bloc <code>try/except</code>ou pas. Il est ég
 <li>Mauvaise indentation</li>
 </ul>
 <h3 id="32-outil-de-debogage">3.2 - Outil de débogage<a class="headerlink" href="#32-outil-de-debogage" title="Permanent link">⚓︎</a></h3>
-<p>Le <strong>débogueur</strong> est un outil intégré dans la majorité des IDE (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-arrow-up">Up</kbd><span>+</span><kbd class="key-y">Y</kbd></span> dans VSCode). Il permet de fixer des points d’arrêt (breakpoints) et de consulter l’état des variables (watches). On peut ensuite avancer pas à pas en mode :</p>
+<h4 id="le-projet-a-deboguer">Le projet à déboguer<a class="headerlink" href="#le-projet-a-deboguer" title="Permanent link">⚓︎</a></h4>
+<p>Un professeur souhaite analyser les notes d’un devoir : il veut connaître la <strong>moyenne de la classe</strong> et le <strong>nombre d’élèves ayant obtenu au moins 10</strong>. Un élève a écrit le programme ci-dessous, enregistré dans le fichier <code>notes.py</code>.</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">🐍 Python</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Analyse des notes d'un devoir</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">analyser_notes</span><span class="p">(</span><span class="n">notes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Retourne la moyenne des notes et le nombre de notes &gt;= 10"""</span>
+    <span class="n">somme</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">nb_reussites</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">somme</span> <span class="o">=</span> <span class="n">somme</span> <span class="o">+</span> <span class="n">notes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">notes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="n">nb_reussites</span> <span class="o">=</span> <span class="n">nb_reussites</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">moyenne</span> <span class="o">=</span> <span class="n">somme</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">moyenne</span><span class="p">,</span> <span class="n">nb_reussites</span>
+
+<span class="c1"># Programme principal</span>
+<span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">14</span><span class="p">]</span>
+<span class="n">moyenne</span><span class="p">,</span> <span class="n">nb</span> <span class="o">=</span> <span class="n">analyser_notes</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Moyenne :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">moyenne</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Nombre de notes &gt;= 10 :"</span><span class="p">,</span> <span class="n">nb</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Le programme se lance sans message d’erreur… mais les résultats sont faux !</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Résultat attendu</th>
+<th style="text-align: center;">Résultat obtenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Moyenne</td>
+<td style="text-align: center;">11.33</td>
+<td style="text-align: center;">9.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nombre de notes &gt;= 10</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition question">
+<p class="admonition-title">Mission</p>
+<p>Ce programme contient <strong>2 erreurs</strong> :</p>
 <ul>
-<li><span class="keys"><kbd class="key-f9">F9</kbd></span> : Ajouter/Supprimer un point d'arrêt (breakpoint)</li>
-<li><span class="keys"><kbd class="key-f5">F5</kbd></span> : Démarrer/Continuer le débogage</li>
-<li><span class="keys"><kbd class="key-f11">F11</kbd></span> : Entrer dans une fonction (Step Into)</li>
-<li><span class="keys"><kbd class="key-arrow-up">Up</kbd><span>+</span><kbd class="key-f11">F11</kbd></span> : Sortir d'une fonction (Step Out)</li>
-<li><span class="keys"><kbd class="key-f10">F10</kbd></span> : Passer à la ligne suivante (Step Over)</li>
-<li><span class="keys"><kbd class="key-arrow-up">Up</kbd><span>+</span><kbd class="key-f5">F5</kbd></span> : Arrêter le débogage</li>
-<li><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-arrow-up">Up</kbd><span>+</span><kbd class="key-f5">F5</kbd></span> : Redémarrer le débogage</li>
+<li>une erreur dans la <strong>boucle <code>while</code></strong></li>
+<li>une erreur dans l’<strong>instruction conditionnelle <code>if</code></strong></li>
 </ul>
-<h4 id="exemple-dutilisation-dans-vscode">Exemple d’utilisation dans VSCode<a class="headerlink" href="#exemple-dutilisation-dans-vscode" title="Permanent link">⚓︎</a></h4>
-<p><strong>Etape 1 :</strong> on fixe un point d’arrêt dans le programme dans la zone à déboguer (Affichage &gt; Console de débogage ou icone à gauche)
-<img alt="etape 1" class="center" src="../data/E1.png" width="50%" />
-<strong>Etape 2 :</strong> on lance l’exécution du programme en mode debug (<span class="keys"><kbd class="key-f5">F5</kbd></span>) et on visualise l’état des variables
- Soit dans la zone “watches”, Soit directement dans le code (survol des variables avec la souris)
-<img alt="Etape 2" class="center" src="../data/E2.png" width="50%" />
-<strong>Etape 3 :</strong> on avance pas à pas avec la touche <span class="keys"><kbd class="key-f10">F10</kbd></span>
-<img alt="Etape 3" class="center" src="../data/E3.png" width="50%" />
-<strong>Etape 4 :</strong> on reboucle à l’étape 4 jusqu’à trouver l’origine du bogue</p>
+<p>Il s’agit d’erreurs de <strong>conception</strong> (voir le tableau du 1.3) : l’interpréteur ne signale rien. Utiliser le débogueur de Thonny pour les trouver puis les corriger.</p>
+</div>
+<h4 id="le-debogueur-de-thonny">Le débogueur de Thonny<a class="headerlink" href="#le-debogueur-de-thonny" title="Permanent link">⚓︎</a></h4>
+<p>Le <strong>débogueur</strong> est un outil intégré dans la majorité des IDE. Il permet d’exécuter le programme <strong>pas à pas</strong>, de fixer des <strong>points d’arrêt</strong> (breakpoints) et de consulter l’<strong>état des variables</strong> à chaque étape.</p>
+<p>Dans Thonny, les commandes se trouvent dans le menu <strong>Exécuter</strong> et dans la barre d’outils (icône en forme d’insecte <img alt="🐛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f41b.svg" title=":bug:" />) :</p>
+<ul>
+<li><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f5">F5</kbd></span> : Démarrer le débogage (mode détaillé, idéal pour apprendre)</li>
+<li><span class="keys"><kbd class="key-arrow-up">Up</kbd><span>+</span><kbd class="key-f5">F5</kbd></span> : Démarrer le débogage (mode rapide, s’arrête aux points d’arrêt)</li>
+<li><span class="keys"><kbd class="key-f6">F6</kbd></span> : Passer à l’étape suivante (Step Over)</li>
+<li><span class="keys"><kbd class="key-f7">F7</kbd></span> : Entrer dans une fonction ou une expression (Step Into)</li>
+<li>Sortir d’une fonction (Step Out) : bouton de la barre d’outils</li>
+<li><span class="keys"><kbd class="key-f8">F8</kbd></span> : Reprendre l’exécution jusqu’au prochain point d’arrêt (Resume)</li>
+<li><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f2">F2</kbd></span> : Arrêter / Redémarrer</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Deux réglages indispensables</p>
+<ul>
+<li><strong>Affichage &gt; Variables</strong> : ouvre le panneau qui montre la valeur de chaque variable en temps réel</li>
+<li><strong>Outils &gt; Options &gt; Éditeur &gt; Afficher les numéros de ligne</strong> : nécessaire pour poser des points d’arrêt</li>
+</ul>
+</div>
+<h4 id="exemple-dutilisation-dans-thonny">Exemple d’utilisation dans Thonny<a class="headerlink" href="#exemple-dutilisation-dans-thonny" title="Permanent link">⚓︎</a></h4>
+<p><strong>Etape 1 :</strong> on fixe un point d’arrêt en cliquant dans la marge, sur le numéro de la ligne à surveiller. Un point rouge apparaît. Pour <code>notes.py</code>, placer un point d’arrêt sur la ligne 9 (<code>somme = somme + notes[i]</code>).
+<img alt="etape 1" class="center" src="../data/thonny_E1.png" width="50%" /></p>
+<p><strong>Etape 2 :</strong> on lance le programme en mode débogage (icône <img alt="🐛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f41b.svg" title=":bug:" /> ou <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f5">F5</kbd></span>). Le programme s’arrête sur la ligne surlignée. On observe l’état des variables :</p>
+<ul>
+<li>soit dans le panneau <strong>Variables</strong></li>
+<li>soit dans la <strong>fenêtre de la fonction</strong> que Thonny ouvre lors de l’appel à <code>analyser_notes()</code> : elle affiche les variables locales (<code>notes</code>, <code>somme</code>, <code>i</code>…)
+<img alt="Etape 2" class="center" src="../data/thonny_E2.png" width="50%" /></li>
+</ul>
+<p><strong>Etape 3 :</strong> on avance pas à pas avec <span class="keys"><kbd class="key-f6">F6</kbd></span>. En mode détaillé, Thonny évalue chaque expression morceau par morceau : on voit par exemple <code>i &lt; len(notes) - 1</code> devenir <code>5 &lt; 5</code> puis <code>False</code>.
+<img alt="Etape 3" class="center" src="../data/thonny_E3.png" width="50%" /></p>
+<p><strong>Etape 4 :</strong> on recommence l’étape 3 jusqu’à trouver l’origine du bogue.</p>
+<div class="admonition info">
+<p class="admonition-title">Pistes pour <code>notes.py</code></p>
+<ul>
+<li>Combien de fois la boucle est-elle exécutée ? Quelle est la dernière valeur de <code>i</code> utilisée dans <code>notes[i]</code> ? Toutes les notes sont-elles additionnées ?</li>
+<li>Quand <code>notes[i]</code> vaut <code>10</code>, la condition du <code>if</code> est-elle vraie ? Le compteur <code>nb_reussites</code> augmente-t-il ?</li>
+</ul>
+</div>
+<details class="success">
+<summary>Correction</summary>
+<p><strong>Erreur 1 – boucle <code>while</code> (ligne 8) :</strong> la condition <code>i &lt; len(notes) - 1</code> arrête la boucle trop tôt. La dernière note (<code>14</code>, indice 5) n’est jamais traitée : la somme vaut 54 au lieu de 68.</p>
+<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">notes</span><span class="p">):</span>
+</code></pre></div>
+<p><strong>Erreur 2 – instruction <code>if</code> (ligne 10) :</strong> mauvais choix d’inégalité (voir 3.1). Avec <code>&gt;</code>, une note égale à 10 n’est pas comptée comme une réussite.</p>
+<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">if</span> <span class="n">notes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">:</span>
+</code></pre></div>
+<p>Après correction, le programme affiche bien <code>Moyenne : 11.33</code> et <code>Nombre de notes &gt;= 10 : 4</code>.</p>
+<p>A noter : la première erreur faussait aussi le nombre de réussites, puisque la note <code>14</code> n’était pas examinée. Corriger une seule des deux erreurs ne suffit donc pas à obtenir le bon résultat.</p>
+</details>
 <h3 id="33-source-dinformation">3.3 - Source d’information<a class="headerlink" href="#33-source-dinformation" title="Permanent link">⚓︎</a></h3>
 <p>Où trouver de l’aide quand on a un bogue :</p>
 <ul>
