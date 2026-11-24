@@ -4888,31 +4888,15 @@
 
 <h1 id="decouverte-du-langage-sql">Découverte du langage SQL<a class="headerlink" href="#decouverte-du-langage-sql" title="Permanent link">⚓︎</a></h1>
 <div class="admonition note">
-<p class="admonition-title">Téléchargement</p>
-<p>Vous pouvez télécharger le notebook du cours <a href="../data/tnsi_BD_1.ipynb">ici</a></p>
+<p class="admonition-title">Lien Capytale</p>
+<p>Code <strong>feef-13072462</strong></p>
 </div>
 <p>Dans ce TP jous allons découvrir le langage SQL (<em>Structured Query Language</em>) qui est le langage utilisé pour
 effectuer des requêtes sur une base de données relationnelles. Nous apprendrons lors de ce TP à : <br />
 - créer des tables avec les attributs que l'on souhaite<br />
 - insérer des enregistrements<br />
 - faire des requêtes sur la base pour extraire des informations</p>
-<p>Contrairement aux apparences, nous n'utiliserons pas Python dans ce classeur, mais directement SQL grâce à l'extension <strong>ipython-sql</strong> qu'il faut activer en ouvrant une console Anaconda prompt et taper les commandes suivantes :</p>
-<p>```Python Console Session
-pip install jupyter-sql
-pip install ipython-sql
-<div class="highlight"><span class="filename">📋 Texte</span><pre><span></span><code>puis relancer jupyter.
-
-On charge le module SQL avec la commande suivante
-
-```Python Console Session
-%load_ext sql
-</code></pre></div></p>
 <h2 id="creer-la-base-de-donnees">Créer la base de données<a class="headerlink" href="#creer-la-base-de-donnees" title="Permanent link">⚓︎</a></h2>
-<p>Nous allons commencer par créer une base vide dans laquelle nous allons travailler :</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">sqlite</span><span class="p">:</span><span class="o">///</span><span class="n">livres_db</span>
-</code></pre></div>
-<p>La base s'appelle <strong>livres_db</strong> et est au format <em>sqlite</em> qui est un gestionnaire de base de données relationnelles léger et facile à prendre en main.<br /></p>
-<p>Les données seront inscrites dans le fichier <strong>livres_db</strong> qui vient d'être créé à côté de ce classeur et que vous pourrez retrouver dans votre travail de travail quand vous aurez fini ce chapitre.<br /></p>
 <p>L'objectif est de peupler une base de données avec la base <strong>livres</strong> dont voici le modèle relationnel. Cette base sera constituée de 4 tables :</p>
 <p><code>
 LANGUE (<u>idLangue</u> int, langue str)<br />
@@ -4921,16 +4905,14 @@ THEME (<u>idTheme</u> int, theme str)<br />
 LIVRE (<u>idLivre</u> int, titre str, #idAuteur int, #idTheme int)
 </code></p>
 <h2 id="creer-une-table">Créer une table<a class="headerlink" href="#creer-une-table" title="Permanent link">⚓︎</a></h2>
-<p>Il est temps de commencer à peupler notre base de données. Nous allons commencer par créer la table <strong>Langues</strong> en saisissant notre première requête :</p>
-<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">%%</span><span class="k">sql</span><span class="w"> </span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Langues</span><span class="w"> </span>
+<p>Nous allons commencer par créer la table <strong>Langues</strong> en saisissant notre première requête :</p>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Langues</span><span class="w"> </span>
 <span class="p">(</span>
 <span class="n">IdLangue</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w">  </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
 <span class="n">Langue</span><span class="w">   </span><span class="nb">TEXT</span>
 <span class="p">);</span>
 </code></pre></div>
 <h3 id="quelques-explications">Quelques explications :<a class="headerlink" href="#quelques-explications" title="Permanent link">⚓︎</a></h3>
-<p>Pour commencer, dans jupyter lorsque nous voulons taper une commande <strong>SQL</strong> et non du langage python. Pour cela, nous inscrirons <strong>en première ligne de cellule</strong> la commande <em>magique</em> <code>%%sql</code>. N'oubliez jamais de commencer toutes vos cellules ainsi car sinon, la commande sera interprétée par <em>python</em> et non <em>SQL</em>.</p>
 <p>La première requête <strong>SQL</strong> que nous allons apprendre est la requête <code>CREATE TABLE</code><br />
 - on indique le nom de la table à créer<br />
 - entre parenthèse on liste les <em>attributs</em> à mettre ainsi que leur <em>type</em>.<br />
@@ -4941,8 +4923,7 @@ LIVRE (<u>idLivre</u> int, titre str, #idAuteur int, #idTheme int)
 <p>L'attribut <strong>IdLangue</strong> est la <img alt="🔑" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f511.svg" title=":key:" /> <strong>clé primaire</strong> de la table. C'est un entier qui commence à 1 et qui sera automatiquement incrémenté au fur à mesure que l'on insère des données dans la table. C'est en indiquant <code>PRIMARY KEY</code> après le type dans la déclaration de l'attribut <strong>IdLangue</strong> que <em>sqlite</em> se comporte ainsi.</p>
 <h2 id="inserer-des-enregistrements-dans-la-table">Insérer des enregistrements dans la table<a class="headerlink" href="#inserer-des-enregistrements-dans-la-table" title="Permanent link">⚓︎</a></h2>
 <p>Maintenant que nous avons une table vide, il nous faut la remplir avec les données sur les auteurs. Nous utiliserons pour cela la requête <strong>INSERT</strong>. Voici son utilisation :</p>
-<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">%%</span><span class="k">sql</span>
-<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">Langues</span><span class="w"> </span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">Langues</span><span class="w"> </span>
 <span class="w">    </span><span class="p">(</span><span class="n">Langue</span><span class="p">)</span>
 <span class="k">VALUES</span>
 <span class="w">    </span><span class="p">(</span><span class="ss">"Anglais"</span><span class="p">),</span>
@@ -4963,12 +4944,7 @@ LIVRE (<u>idLivre</u> int, titre str, #idAuteur int, #idTheme int)
 <p>A l'issue de la requête, sqlite nous informe que 2 lignes ont été créées.</p>
 <h2 id="lire-le-contenu-dune-table">Lire le contenu d'une table<a class="headerlink" href="#lire-le-contenu-dune-table" title="Permanent link">⚓︎</a></h2>
 <p>Nous allons à présent utiliser une requête <strong>SELECT</strong> afin de récupérer le contenu de la table. Ces requêtes peuvent être très sophistiquées comme on va le voir en fin de TP. Pour le moment, nous nous contenterons de la forme la plus simple :</p>
-<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">%%</span><span class="k">sql</span>
-
-<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Langues</span><span class="p">;</span>
-</code></pre></div>
-<div class="highlight"><span class="filename">📋 Texte</span><pre><span></span><code>     * sqlite:///livres_db
-    Done.
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Langues</span><span class="p">;</span>
 </code></pre></div>
 <table>
     <tr>
@@ -4986,15 +4962,6 @@ LIVRE (<u>idLivre</u> int, titre str, #idAuteur int, #idTheme int)
 </table>
 
 <p>Vous voyez donc appraître le contenu de la table. Vous constatez que la clé primaire <strong>IdLangue</strong> a bien été générée correctement.</p>
-<p>Il est possible de stocker le résultat de cette requête dans une variable pour l'exploiter plus facilement dans jupyter. Voici comment procéder en modifiant légèrement la première ligne :</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="n">resultat</span> <span class="o">=</span> <span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">Langues</span><span class="p">;</span>
-</code></pre></div>
-<p>Vous voyez au passage la syntaxe concise permettant de récupérer le résultat d'une requête dans une variable. Cette variable résultat est exploitable dans ce classeur, y compris par python !!</p>
-<div class="admonition example">
-<p class="admonition-title">A faire</p>
-<p>Essayer de manipuler la variable <code>resultat</code> avec print, type. Essayer de sélectionner le premier élément</p>
-</div>
-<p>On a donc ici le meilleur des deux mondes : des requêtes <strong>SQL</strong> et une base de données pour stocker efficacement les données, le langage python pour traiter ces données grâce à des algorithmes faciles à écrire.</p>
 <h2 id="table-auteur">Table Auteur<a class="headerlink" href="#table-auteur" title="Permanent link">⚓︎</a></h2>
 <div class="admonition example">
 <p class="admonition-title">A faire</p>
@@ -5073,8 +5040,7 @@ LIVRE (<u>idLivre</u> int, titre str, #idAuteur int, #idTheme int)
 </tbody>
 </table>
 <p>Pour cela, vous utiliserez la commande suivante pour créer la table et vous adapterez les données à cette structure.</p>
-<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">%%</span><span class="k">sql</span><span class="w"> </span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="p">(</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="n">IdAuteur</span><span class="w">       </span><span class="nb">INTEGER</span><span class="w">  </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
 <span class="w">    </span><span class="n">NomAuteur</span><span class="w">      </span><span class="nb">TEXT</span><span class="p">,</span>
 <span class="w">    </span><span class="n">PrenomAuteur</span><span class="w">   </span><span class="nb">TEXT</span><span class="p">,</span>
@@ -5092,9 +5058,7 @@ LIVRE (<u>idLivre</u> int, titre str, #idAuteur int, #idTheme int)
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Ajoutez les occurrences d'auteur à la la table Auteurs afin que celle-ci reflète les informations ci dessus :</p>
-<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">%%</span><span class="k">sql</span><span class="w"> </span>
-
-<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="p">(</span><span class="n">idAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">NomAuteur</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="p">(</span><span class="n">idAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">NomAuteur</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
 <span class="k">VALUES</span>
 <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">"Orwell"</span><span class="p">,</span><span class="w"> </span><span class="ss">"Georges"</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
 </code></pre></div>
@@ -5310,9 +5274,7 @@ LIVRE (<u>idLivre</u> int, titre str, #idAuteur int, #idTheme int)
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>saisissez la requête pour créer la table <strong>Livres</strong> puis insérer les données dans la table </p>
-<p>Vérifiez votre travail en listant tous les enregistrements de la table <strong>LIVRES</strong> dans la variable <code>resultat</code></p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">assert</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'1984'</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1949</span><span class="p">)</span> <span class="ow">in</span> <span class="n">resultat</span>
-</code></pre></div>
+<p>Vérifiez votre travail en listant tous les enregistrements de la table <strong>LIVRES</strong> </p>
 </div>
 <div class="tabbed-block"></div>
 </div>
@@ -5347,9 +5309,7 @@ LIVRE (<u>idLivre</u> int, titre str, #idAuteur int, #idTheme int)
 <p>Dans la cellule ci-dessous, vous saisirez donc 2 requêtes :<br />
 - Une pour créer la table Themes<br />
 - Une pour insérer les données dans la table.</p>
-<p>Vérifiez votre travail en lisant tous les enregistrements de la table <strong>Themes</strong> dans la variable <code>resultat</code></p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">assert</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"Science-fiction"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">resultat</span>
-</code></pre></div>
+<p>Vérifiez votre travail en lisant tous les enregistrements de la table <strong>Themes</strong> </p>
 </div>
 <h3 id="une-table-manquante">Une table manquante !<a class="headerlink" href="#une-table-manquante" title="Permanent link">⚓︎</a></h3>
 <p>La saisie de notre base de donnée est incomplète ! Nous avons en effet saisi tous les auteurs, tous les livres, toutes les langues, tous les thèmes et pourtant il manque une information. Laquelle ?</p>
@@ -5358,9 +5318,6 @@ LIVRE (<u>idLivre</u> int, titre str, #idAuteur int, #idTheme int)
 <p class="admonition-title">A faire</p>
 <p>Créer une table <strong>RelationsLivreTheme</strong> mettant en relation les livres et les thèmes associés. Saisir le contenu de cette table.</p>
 </div>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="n">resultat</span> <span class="o">=</span> <span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">IdLivre</span><span class="p">,</span> <span class="n">IdTheme</span> <span class="n">FROM</span> <span class="n">RelationsLivreTheme</span><span class="p">;</span>
-<span class="k">assert</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">in</span> <span class="n">resultat</span>
-</code></pre></div>
 <h2 id="cardinalite">Cardinalité<a class="headerlink" href="#cardinalite" title="Permanent link">⚓︎</a></h2>
 <p>En regardant notre base de données et les relations que nous avons créé entre les tables, on remarque que celles-ci ont des <em>cardinalités</em> différentes. La <em>cardinalité</em> d'une relation entre deux tables <strong>A</strong> et <strong>B</strong> exprime à combien d'enregistrements de <strong>A</strong> peut être relié chaque enregistrement de <strong>B</strong>.</p>
 <p>Par exemple, à un livre est associé un auteur unique, mais pour un auteur donné, il peut y avoir plusieurs livres. On parle alors de <strong>relation de 1 à n</strong></p>

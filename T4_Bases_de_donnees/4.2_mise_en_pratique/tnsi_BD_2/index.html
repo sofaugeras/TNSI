@@ -4832,14 +4832,14 @@
 
 <h1 id="manipulation-des-base-de-donnees">Manipulation des base de données<a class="headerlink" href="#manipulation-des-base-de-donnees" title="Permanent link">⚓︎</a></h1>
 <div class="admonition note">
-<p class="admonition-title">Téléchargement</p>
-<p>Vous pouvez télécharger le notebook du cours <a href="../data/tnsi_BD_2.ipynb">ici</a></p>
+<p class="admonition-title">Lien Capytale</p>
+<p>Code <strong>a9fe-13091470</strong></p>
 </div>
 <p>Dans ce cours, nous poursuivrons l'étude de l'exemple de la base de données de livres de SF et nous verrons des requêtes de sélection avancées ainsi que la manière de fusionner plusieurs tables (Jointure).</p>
 <h2 id="clause-select">Clause SELECT<a class="headerlink" href="#clause-select" title="Permanent link">⚓︎</a></h2>
 <h3 id="selection-simple">Sélection simple<a class="headerlink" href="#selection-simple" title="Permanent link">⚓︎</a></h3>
 <p><img alt="⌛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/231b.svg" title=":hourglass:" /> Supposons que l'on veuille lister seulement les noms et prénoms des auteurs nés avant 1900, on utilisera une clause <strong>WHERE</strong> <em>condition</em> :</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">NomAuteur</span><span class="p">,</span> <span class="n">PrenomAuteur</span> <span class="kn">from</span><span class="w"> </span><span class="nn">Auteurs</span> <span class="n">WHERE</span> <span class="n">AnneeNaissance</span> <span class="o">&lt;</span> <span class="mi">1900</span><span class="p">;</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">NomAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">PrenomAuteur</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">AnneeNaissance</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1900</span><span class="p">;</span>
 </code></pre></div>
 <table>
     <tr>
@@ -4857,7 +4857,7 @@
 </table>
 
 <p><img alt="⌛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/231b.svg" title=":hourglass:" /> Pour obtenir les auteurs prénommés <em>Jules</em> :</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">NomAuteur</span><span class="p">,</span> <span class="n">PrenomAuteur</span> <span class="kn">from</span><span class="w"> </span><span class="nn">Auteurs</span> <span class="n">WHERE</span> <span class="n">PrenomAuteur</span> <span class="o">=</span> <span class="s1">'Jules'</span><span class="p">;</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">NomAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">PrenomAuteur</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">PrenomAuteur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Jules'</span><span class="p">;</span>
 </code></pre></div>
 <table>
     <tr>
@@ -4874,35 +4874,32 @@
 <p><strong><em>Attention</em></strong> : essayez de remplacer <strong>Jules</strong> par <strong>jules</strong> et vous constaterez que la recherche est sensible aux majuscules.</p>
 <p><img alt="⌛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/231b.svg" title=":hourglass:" /> Supposns maintenant que l'on recherche les auteurs dont le prénom commence par <strong>P</strong> <br />
 Nous utiliserons une clause <em>LIKE</em> de cette manière.</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">NomAuteur</span><span class="p">,</span> <span class="n">PrenomAuteur</span> <span class="kn">from</span><span class="w"> </span><span class="nn">Auteurs</span> <span class="n">WHERE</span> <span class="n">PrenomAuteur</span> <span class="n">LIKE</span> <span class="s1">'P%'</span><span class="p">;</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">NomAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">PrenomAuteur</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">PrenomAuteur</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'P%'</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="selection-multiple">Sélection multiple<a class="headerlink" href="#selection-multiple" title="Permanent link">⚓︎</a></h3>
 <p>Il est possible de croiser plusieurs critères à l'aide d'opérateurs booleens : <strong>AND</strong> et <strong>OR</strong>. </p>
 <p><img alt="⌛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/231b.svg" title=":hourglass:" /> Voici la liste des auteurs français nés après 1900 :</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">NomAuteur</span><span class="p">,</span> <span class="n">PrenomAuteur</span> <span class="kn">from</span><span class="w"> </span><span class="nn">Auteurs</span> <span class="n">WHERE</span> <span class="n">IdLangue</span> <span class="o">=</span> <span class="mi">2</span> <span class="n">AND</span> <span class="n">AnneeNaissance</span> <span class="o">&gt;</span> <span class="mi">1900</span><span class="p">;</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">NomAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">PrenomAuteur</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">IdLangue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">AnneeNaissance</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1900</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="compter-le-nombre-de-reponses-dune-requete-select">Compter le nombre de réponses d'une requête SELECT<a class="headerlink" href="#compter-le-nombre-de-reponses-dune-requete-select" title="Permanent link">⚓︎</a></h3>
 <p><img alt="⌛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/231b.svg" title=":hourglass:" /> Combien y a t-il d'auteurs nés entre 1900 et 1915 ? <br />
 Vous verrez à l'occation l'utilisation de l'opérateur <em>BETWEEN</em> pour tester l'appartenance à un intervalle.</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="n">nbr</span> <span class="o">=</span> <span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">Auteurs</span> <span class="n">WHERE</span> <span class="n">AnneeNaissance</span> <span class="n">BETWEEN</span> <span class="mi">1900</span> <span class="n">AND</span> <span class="mi">1915</span><span class="p">;</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">nbr</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"récupérer juste le nombre : "</span><span class="p">,</span> <span class="n">nbr</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">AnneeNaissance</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">1900</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">1915</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="trier-les-reponses">Trier les réponses<a class="headerlink" href="#trier-les-reponses" title="Permanent link">⚓︎</a></h3>
 <p><img alt="⌛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/231b.svg" title=":hourglass:" /> Nous allons lister tous les auteurs par ordre croissant d'année de naissance</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="o">*</span> <span class="kn">from</span><span class="w"> </span><span class="nn">Auteurs</span> <span class="n">ORDER</span> <span class="n">BY</span> <span class="n">AnneeNaissance</span><span class="p">;</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">AnneeNaissance</span><span class="p">;</span>
 </code></pre></div>
 <p><img alt="⌛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/231b.svg" title=":hourglass:" /> par ordre décroissant, on ajoute <strong>DESC</strong> à la fin de la requête</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="o">*</span> <span class="kn">from</span><span class="w"> </span><span class="nn">Auteurs</span> <span class="n">ORDER</span> <span class="n">BY</span> <span class="n">AnneeNaissance</span> <span class="n">DESC</span><span class="p">;</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">AnneeNaissance</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="eviter-les-occurrences-multiples">Éviter les occurrences multiples<a class="headerlink" href="#eviter-les-occurrences-multiples" title="Permanent link">⚓︎</a></h3>
 <p>interrogeons la table <strong>Livres</strong> sur les années de publication, rangées par ordre croissant :</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">AnneePubli</span> <span class="kn">from</span><span class="w"> </span><span class="nn">Livres</span> <span class="n">ORDER</span> <span class="n">BY</span> <span class="n">AnneePubli</span><span class="p">;</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">AnneePubli</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Livres</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">AnneePubli</span><span class="p">;</span>
 </code></pre></div>
 <p>On constate la présence de quelques doublons. <br />
 <img alt="⌛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/231b.svg" title=":hourglass:" />  Pour éviter les redondances dans les résultats, on peut rajouter le mot-clé <em>DISTINCT</em> juste après le <em>SELECT</em>.</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">DISTINCT</span> <span class="n">AnneePubli</span> <span class="kn">from</span><span class="w"> </span><span class="nn">Livres</span> <span class="n">ORDER</span> <span class="n">BY</span> <span class="n">AnneePubli</span><span class="p">;</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">AnneePubli</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Livres</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">AnneePubli</span><span class="p">;</span>
 </code></pre></div>
 <div class="admonition example">
 <p class="admonition-title">A faire</p>
@@ -4913,11 +4910,6 @@ Vous verrez à l'occation l'utilisation de l'opérateur <em>BETWEEN</em> pour te
 <li>Donner la liste de tous les titres des livres écrits entre 1920 et 1950.</li>
 <li>Combien y en a t-il ?</li>
 </ol>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="c1"># Vérification des réponses</span>
-
-<span class="k">assert</span> <span class="n">reponse_1</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'Les Robots'</span>
-<span class="k">assert</span> <span class="n">reponse_2</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">6</span>
-</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span>
@@ -4934,15 +4926,15 @@ Vous verrez à l'occation l'utilisation de l'opérateur <em>BETWEEN</em> pour te
 </div>
 <h2 id="requetes-portant-sur-plusieurs-tables">Requêtes portant sur plusieurs tables<a class="headerlink" href="#requetes-portant-sur-plusieurs-tables" title="Permanent link">⚓︎</a></h2>
 <p>Jusqu'à présent, nos requêtes ne portaient que sur une seule table. Néanmoins notre liste de livres comporte des données en provenance de plusieurs tables simultanément. Nous allons voir comment effectuer des requêtes pour croiser des données en provenance de plusieurs tables.</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">Langues</span><span class="p">,</span> <span class="n">Auteurs</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Langues</span><span class="p">,</span><span class="w"> </span><span class="n">Auteurs</span>
 </code></pre></div>
 <p>Comme on peut le constater cette requête est peu pertinente car elle affiche toutes les données de chacune des tables sans effectuer de correspondances. La <strong>clé de jointure</strong> apparaît pourtant ici clairement : il s'agit de <strong>id_langue</strong> qui doit permettre de recouper les informations entre les deux tables : il est en effet inutile d'afficher les données pour lesquelles les langues ne correspondent pas entre les deux tables.</p>
 <h3 id="jointure">Jointure<a class="headerlink" href="#jointure" title="Permanent link">⚓︎</a></h3>
 <p>La <strong>jointure</strong> consiste à croiser les données de plusieurs tables pour les présenter sous forme d'un seul tableau. On va utiliser ce mécanisme pour afficher clairement la langue de l'auteur plutôt qu'un numéro qui n'est pas forcément très parlant. Nous utiliserons pour cela l'opérateur <strong>JOIN ... ON</strong> :</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">NomAuteur</span><span class="p">,</span> <span class="n">PrenomAuteur</span><span class="p">,</span> <span class="n">Langue</span><span class="p">,</span> <span class="n">AnneeNaissance</span> <span class="n">FROM</span> <span class="n">Auteurs</span> <span class="n">JOIN</span> <span class="n">Langues</span> <span class="n">ON</span> <span class="n">Auteurs</span><span class="o">.</span><span class="n">IdLangue</span> <span class="o">=</span> <span class="n">Langues</span><span class="o">.</span><span class="n">IdLangue</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">NomAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">PrenomAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">Langue</span><span class="p">,</span><span class="w"> </span><span class="n">AnneeNaissance</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">Langues</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Auteurs</span><span class="p">.</span><span class="n">IdLangue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Langues</span><span class="p">.</span><span class="n">IdLangue</span>
 </code></pre></div>
 <p>Les champs sur lesquels faire la jointure <strong>ayant les mêmes noms dans les 2 tables</strong>, cette requête peut aussi être écrite plus simplement en utilisant le mot-clé <strong>USING</strong> ainsi : </p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">NomAuteur</span><span class="p">,</span> <span class="n">PrenomAuteur</span><span class="p">,</span> <span class="n">Langue</span><span class="p">,</span> <span class="n">AnneeNaissance</span>  <span class="n">FROM</span> <span class="n">Auteurs</span> <span class="n">JOIN</span> <span class="n">Langues</span> <span class="n">USING</span> <span class="p">(</span><span class="n">IdLangue</span><span class="p">)</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">NomAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">PrenomAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">Langue</span><span class="p">,</span><span class="w"> </span><span class="n">AnneeNaissance</span><span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">Langues</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">IdLangue</span><span class="p">)</span>
 </code></pre></div>
 <div class="admonition example">
 <p class="admonition-title">A vous de jouer</p>
@@ -4951,12 +4943,9 @@ Vous verrez à l'occation l'utilisation de l'opérateur <em>BETWEEN</em> pour te
 <div class="tabbed-block">
 <p>En croisant la table <strong>Livres</strong> avec la table <strong>Auteurs</strong></p>
 <ol>
-<li>récupérer dans la variable <code>reponse_1</code> une liste dont les attributs sont <strong>Titre</strong>, <strong>PrenomAuteur</strong>, <strong>NomAuteur</strong> et <strong>AnneePubli</strong>, triée du plus récent au plus ancien.</li>
-<li>récupérer dans la variable <code>reponse_2</code> une liste dont les attributs sont <strong>Titre</strong>, <strong>PrenomAuteur</strong>, <strong>NomAuteur</strong> et <strong>AnneePubli</strong> écrits en français.</li>
+<li>Donner les <strong>Titre</strong>, <strong>PrenomAuteur</strong>, <strong>NomAuteur</strong> et <strong>AnneePubli</strong>, triée du plus récent au plus ancien.</li>
+<li>Donner les <strong>Titre</strong>, <strong>PrenomAuteur</strong>, <strong>NomAuteur</strong> écrits en français.</li>
 </ol>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">assert</span> <span class="n">reponse_1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="s1">'Ubik'</span><span class="p">,</span> <span class="s1">'Philip'</span><span class="p">,</span> <span class="s1">'K. Dick'</span><span class="p">,</span> <span class="mi">1969</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">reponse_2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="s1">'La nuit des temps'</span><span class="p">,</span> <span class="s1">'René'</span><span class="p">,</span> <span class="s1">'Barjavel'</span><span class="p">,</span> <span class="mi">1968</span><span class="p">)</span>
-</code></pre></div>
 </div>
 <div class="tabbed-block"></div>
 </div>
@@ -4965,7 +4954,7 @@ Vous verrez à l'occation l'utilisation de l'opérateur <em>BETWEEN</em> pour te
 <h3 id="le-cas-des-relations-de-n-a-n">Le cas des relations de n à n<a class="headerlink" href="#le-cas-des-relations-de-n-a-n" title="Permanent link">⚓︎</a></h3>
 <p>Parfois il arrive que les données à collecter se trouvent dans plus que deux tables : c'est le cas des Thèmes pour les livres qui nécessitent l'analyse de 3 tables : <strong>Livres</strong> et <strong>Thèmes</strong> bien sûr, mais aussi la table de relation <strong>RelationsLivreTheme</strong>.</p>
 <p>Observez et étudiez la requête suivante : Le principe est d'enchaîner deux jointures <strong>JOIN ... USING</strong> en utilisant <strong><em>la table de Relation au milieu</em></strong>. En effet, la requête se lit de la gauche vers la droite et on ne peut faire de jointure que si on a une clé externe en commun, ce qui n'est par exemple pas le cas entre <strong>Livres</strong> et <strong>Thèmes</strong>.</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">Titre</span><span class="p">,</span> <span class="n">Intitule</span> <span class="n">FROM</span> <span class="n">Livres</span> <span class="n">JOIN</span> <span class="n">RelationsLivreTheme</span> <span class="n">USING</span> <span class="p">(</span><span class="n">IdLivre</span><span class="p">)</span> <span class="n">JOIN</span> <span class="n">Themes</span> <span class="n">USING</span> <span class="p">(</span><span class="n">IdTheme</span><span class="p">)</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">Titre</span><span class="p">,</span><span class="w"> </span><span class="n">Intitule</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Livres</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">RelationsLivreTheme</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">IdLivre</span><span class="p">)</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">Themes</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">IdTheme</span><span class="p">)</span>
 </code></pre></div>
 <div class="admonition example">
 <p class="admonition-title">A vous de jouer</p>
@@ -4973,9 +4962,6 @@ Vous verrez à l'occation l'utilisation de l'opérateur <em>BETWEEN</em> pour te
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Ecrire une requête permettant d'obtenir une liste dont les attributs sont <strong>Titre</strong>, <strong>NomAuteur</strong> et <strong>Langue</strong> triée par ordre croissant de date de naissance de l'auteur.</p>
-<p>Vous stockerez le résultat dans une variable <code>result</code>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="s1">'De la Terre à la Lune'</span><span class="p">,</span> <span class="s1">'Verne'</span><span class="p">,</span> <span class="s1">'Français'</span><span class="p">)</span>
-</code></pre></div></p>
 </div>
 <div class="tabbed-block"></div>
 </div>

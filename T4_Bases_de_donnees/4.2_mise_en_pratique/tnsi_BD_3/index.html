@@ -110,7 +110,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#manipuler-les-donnees-avec-sql" class="md-skip">
+        <a href="#inserer-un-enregistrement-dans-une-table" class="md-skip">
           Aller au contenu
         </a>
       
@@ -2741,8 +2741,6 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-        
-      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -2784,8 +2782,6 @@
 <nav class="md-nav md-nav--secondary" aria-label="Table des matières">
   
   
-  
-    
   
   
     <label class="md-nav__title" for="__toc">
@@ -4758,30 +4754,30 @@
   
 
 
-<h1 id="manipuler-les-donnees-avec-sql">Manipuler les données avec SQL<a class="headerlink" href="#manipuler-les-donnees-avec-sql" title="Permanent link">⚓︎</a></h1>
+  <h1>TP 3 manipulation</h1>
+
+<p>INSERT# Manipuler les données avec SQL</p>
 <div class="admonition note">
-<p class="admonition-title">Téléchargement</p>
-<p>Vous pouvez télécharger le notebook du cours <a href="../data/tnsi_BD_3.ipynb">ici</a></p>
+<p class="admonition-title">Lien Capytale</p>
+<p>Code <strong>72a9-13092666</strong></p>
 </div>
 <p>Dans ce dernier TP, nous allons voir comment insérer, mettre à jour ou supprimer des enregistrements dans des tables.</p>
 <h2 id="inserer-un-enregistrement-dans-une-table">Insérer un enregistrement dans une table<a class="headerlink" href="#inserer-un-enregistrement-dans-une-table" title="Permanent link">⚓︎</a></h2>
 <p>Nous avons déjà rencontré cerre requète <strong>INSERT</strong>. Elle s'applique que la table soit vide ou nom. </p>
 <p><img alt="⌛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/231b.svg" title=":hourglass:" /> On peut très bien ajouter par exemple une troisième langue dans notre table <strong>Langues</strong></p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">INSERT</span> <span class="n">INTO</span> <span class="n">Langues</span> <span class="p">(</span><span class="n">Langue</span><span class="p">)</span> <span class="n">VALUES</span><span class="p">(</span><span class="s1">'Klingon'</span><span class="p">);</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">Langues</span><span class="w"> </span><span class="p">(</span><span class="n">Langue</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="p">(</span><span class="s1">'Klingon'</span><span class="p">);</span>
 </code></pre></div>
 <h2 id="mise-a-jour-effacement-update-et-delete">Mise a jour, effacement : UPDATE et DELETE<a class="headerlink" href="#mise-a-jour-effacement-update-et-delete" title="Permanent link">⚓︎</a></h2>
 <p>Les requêtes <strong>UPDATE</strong> et <strong>DELETE</strong> fonctionnent sur le même modèle que les requêtes <strong>SELECT</strong>.  Attention, on a vite fait d'effacer toutes ses données si on ne configure pas bien sa requête. Une bonne habitude à prendre est de tester d'abord ses critères à l'aide d'un <strong>SELECT</strong>.</p>
 <p>Observez les exemples ci-dessous :</p>
-<div class="highlight"><span class="filename">🐍 Python</span><pre><span></span><code><span class="o">%</span><span class="n">sql</span> <span class="n">SELECT</span> <span class="n">NomAuteur</span> <span class="n">FROM</span> <span class="n">Auteurs</span> <span class="n">WHERE</span> <span class="n">IdAuteur</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">NomAuteur</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">IdAuteur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
 </code></pre></div>
 <p>Modifions le nom de l'auteur grâce à une requête de mise à jour : </p>
 <div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">**</span><span class="k">UPDATE</span><span class="o">**</span><span class="w"> </span><span class="o">*</span><span class="k">table</span><span class="o">*</span><span class="w"> </span><span class="o">&lt;</span><span class="n">br</span><span class="o">&gt;</span>
 <span class="o">**</span><span class="k">SET</span><span class="o">**</span><span class="w">  </span><span class="o">*</span><span class="n">attribut1</span><span class="o">*</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">valeur1</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">attribut2</span><span class="o">*</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">valeur2</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="o">&lt;</span><span class="n">br</span><span class="o">&gt;</span>
 <span class="o">**</span><span class="k">WHERE</span><span class="o">**</span><span class="w"> </span><span class="o">*</span><span class="n">critère</span><span class="o">*</span><span class="p">;</span>
 </code></pre></div>
-<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">%%</span><span class="k">sql</span><span class="w"> </span>
-
-<span class="k">UPDATE</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span>
 <span class="k">SET</span><span class="w"> </span><span class="n">NomAuteur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ss">"Ze Djloule"</span><span class="p">,</span><span class="w"> </span><span class="n">PrenomAuteur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ss">"Juju"</span>
 <span class="k">WHERE</span><span class="w"> </span><span class="n">IdAuteur</span><span class="o">=</span><span class="mi">10</span><span class="p">;</span>
 
@@ -4791,16 +4787,13 @@
 <div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">**</span><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="o">**</span><span class="w"> </span><span class="o">*</span><span class="k">table</span><span class="o">*</span><span class="w"> </span><span class="o">**</span><span class="k">WHERE</span><span class="o">**</span><span class="w"> </span><span class="o">*</span><span class="n">critere</span><span class="o">*</span>
 </code></pre></div>
 <p><strong>Attention</strong> : soyez bien sûr de votre critère sous peine de perdre des données importantes !</p>
-<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">%%</span><span class="k">sql</span><span class="w"> </span>
-
-<span class="k">DELETE</span><span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">Auteurs</span><span class="w">  </span><span class="k">WHERE</span><span class="w"> </span><span class="n">IdAuteur</span><span class="o">=</span><span class="mi">10</span><span class="p">;</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">DELETE</span><span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">Auteurs</span><span class="w">  </span><span class="k">WHERE</span><span class="w"> </span><span class="n">IdAuteur</span><span class="o">=</span><span class="mi">10</span><span class="p">;</span>
 <span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Auteurs</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="attention-a-la-coherence-des-donnees">Attention à la cohérence des données<a class="headerlink" href="#attention-a-la-coherence-des-donnees" title="Permanent link">⚓︎</a></h3>
 <p>Dans une base de données relationnelle il faut être vigilant lors de la suppression d'enregistrements : en effet la suppression d'un enregistrement entraîne la suppression de sa clé primaire qui peut être utilisée en tant que clé externe dans une autre table. Cela entraîne la corruption des données. Observez l'exemple ci-dessous dans lequel je me suis attribué un livre célèbre sans toucher à la table <strong>Livres</strong></p>
 <p>Il existe en SQL des moyens pour se prémunir de ce type de problèmes mais cela dépasse le cadre de ce cours.</p>
-<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">%%</span><span class="k">sql</span>
-<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span>
 <span class="w">    </span><span class="p">(</span><span class="n">NomAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">PrenomAuteur</span><span class="p">,</span><span class="w"> </span><span class="n">IdLangue</span><span class="p">,</span><span class="w"> </span><span class="n">AnneeNaissance</span><span class="p">)</span><span class="w"> </span>
 <span class="k">VALUES</span>
 <span class="w">    </span><span class="p">(</span><span class="ss">"DUPONT"</span><span class="p">,</span><span class="w"> </span><span class="ss">"Olivier"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1850</span><span class="p">);</span>
