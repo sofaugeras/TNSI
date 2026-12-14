@@ -110,7 +110,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#inserer-un-enregistrement-dans-une-table" class="md-skip">
+        <a href="#manipuler-les-donnees-avec-sql" class="md-skip">
           Aller au contenu
         </a>
       
@@ -2741,6 +2741,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -2782,6 +2784,8 @@
 <nav class="md-nav md-nav--secondary" aria-label="Table des matières">
   
   
+  
+    
   
   
     <label class="md-nav__title" for="__toc">
@@ -4754,9 +4758,7 @@
   
 
 
-  <h1>TP 3 manipulation</h1>
-
-<p>INSERT# Manipuler les données avec SQL</p>
+<h1 id="manipuler-les-donnees-avec-sql">Manipuler les données avec SQL<a class="headerlink" href="#manipuler-les-donnees-avec-sql" title="Permanent link">⚓︎</a></h1>
 <div class="admonition note">
 <p class="admonition-title">Lien Capytale</p>
 <p>Code <strong>72a9-13092666</strong></p>
@@ -4773,9 +4775,9 @@
 <div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">NomAuteur</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">IdAuteur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
 </code></pre></div>
 <p>Modifions le nom de l'auteur grâce à une requête de mise à jour : </p>
-<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">**</span><span class="k">UPDATE</span><span class="o">**</span><span class="w"> </span><span class="o">*</span><span class="k">table</span><span class="o">*</span><span class="w"> </span><span class="o">&lt;</span><span class="n">br</span><span class="o">&gt;</span>
-<span class="o">**</span><span class="k">SET</span><span class="o">**</span><span class="w">  </span><span class="o">*</span><span class="n">attribut1</span><span class="o">*</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">valeur1</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">attribut2</span><span class="o">*</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">valeur2</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="o">&lt;</span><span class="n">br</span><span class="o">&gt;</span>
-<span class="o">**</span><span class="k">WHERE</span><span class="o">**</span><span class="w"> </span><span class="o">*</span><span class="n">critère</span><span class="o">*</span><span class="p">;</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="k">table</span>
+<span class="k">SET</span><span class="w">  </span><span class="n">attribut1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valeur1</span><span class="p">,</span><span class="w"> </span><span class="n">attribut2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valeur2</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="o">&lt;</span><span class="n">br</span><span class="o">&gt;</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">critère</span><span class="p">;</span>
 </code></pre></div>
 <div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span>
 <span class="k">SET</span><span class="w"> </span><span class="n">NomAuteur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ss">"Ze Djloule"</span><span class="p">,</span><span class="w"> </span><span class="n">PrenomAuteur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ss">"Juju"</span>
@@ -4784,7 +4786,7 @@
 <span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Auteurs</span><span class="w"> </span><span class="p">;</span>
 </code></pre></div>
 <p>supprimons vite cette entrée ! Nous utiliserons une requête</p>
-<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="o">**</span><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="o">**</span><span class="w"> </span><span class="o">*</span><span class="k">table</span><span class="o">*</span><span class="w"> </span><span class="o">**</span><span class="k">WHERE</span><span class="o">**</span><span class="w"> </span><span class="o">*</span><span class="n">critere</span><span class="o">*</span>
+<div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">critere</span><span class="w"> </span><span class="p">;</span>
 </code></pre></div>
 <p><strong>Attention</strong> : soyez bien sûr de votre critère sous peine de perdre des données importantes !</p>
 <div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">DELETE</span><span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">Auteurs</span><span class="w">  </span><span class="k">WHERE</span><span class="w"> </span><span class="n">IdAuteur</span><span class="o">=</span><span class="mi">10</span><span class="p">;</span>

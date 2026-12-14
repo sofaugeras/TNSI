@@ -4898,7 +4898,7 @@ Vous verrez à l'occation l'utilisation de l'opérateur <em>BETWEEN</em> pour te
 <div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">AnneePubli</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Livres</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">AnneePubli</span><span class="p">;</span>
 </code></pre></div>
 <p>On constate la présence de quelques doublons. <br />
-<img alt="⌛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/231b.svg" title=":hourglass:" />  Pour éviter les redondances dans les résultats, on peut rajouter le mot-clé <em>DISTINCT</em> juste après le <em>SELECT</em>.</p>
+<img alt="⌛" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/231b.svg" title=":hourglass:" />  Pour éviter les doublons dans les résultats, on peut rajouter le mot-clé <em>DISTINCT</em> juste après le <em>SELECT</em>.</p>
 <div class="highlight"><span class="filename">🐬 SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">AnneePubli</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Livres</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">AnneePubli</span><span class="p">;</span>
 </code></pre></div>
 <div class="admonition example">
